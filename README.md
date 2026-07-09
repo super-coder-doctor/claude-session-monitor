@@ -107,6 +107,14 @@ and 한국어 (Korean), following your VS Code display language.
 
 See [CHANGELOG.md](CHANGELOG.md).
 
+## Support & Issues
+
+Found a bug or have a feature request? Please open an issue:
+**[claude-session-monitor/issues](https://github.com/super-coder-doctor/claude-session-monitor/issues)**
+
+Prefer a manual or offline install — or need a specific/older version? Download the packaged `.vsix` for each release from
+**[Releases](https://github.com/super-coder-doctor/claude-session-monitor/releases)**, then in the Extensions view use the `⋯` menu → **Install from VSIX…**.
+
 ## License
 
 [MIT](LICENSE)
