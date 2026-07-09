@@ -5,6 +5,8 @@ Browse, analyze and continue your [Claude Code](https://docs.claude.com/en/docs/
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.84-007ACC?logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
 
+### 📖 Documentation, tutorials & live demo → **[www.ququ123.top/claude-session-monitor](https://www.ququ123.top/claude-session-monitor/)**
+
 <!-- After publishing, enable the Marketplace badges:
 [![Version](https://img.shields.io/visual-studio-marketplace/v/PUBLISHER.claude-session-monitor)](https://marketplace.visualstudio.com/items?itemName=PUBLISHER.claude-session-monitor)
 [![Installs](https://img.shields.io/visual-studio-marketplace/i/PUBLISHER.claude-session-monitor)](https://marketplace.visualstudio.com/items?itemName=PUBLISHER.claude-session-monitor)
@@ -18,6 +20,35 @@ Claude Code stores every session as a JSONL file under `~/.claude/projects/`. Cl
 Monitor scans them and gives you a fast, native way to explore what you've done across
 **repositories → branches → sessions**, with per-session token / cost / duration detail and a
 cross-session analytics dashboard.
+
+## 📖 Documentation & Tutorials
+
+Full, bilingual (English / 简体中文) step-by-step guides live at
+**[www.ququ123.top/claude-session-monitor](https://www.ququ123.top/claude-session-monitor/)** — covering install,
+quickstart, the sessions sidebar, session detail, the analytics dashboard, session actions and privacy/FAQ.
+
+## 🖼️ Screenshots
+
+<table>
+  <tr>
+    <td align="center"><b>Session detail</b> — dark</td>
+    <td align="center"><b>Session detail</b> — light</td>
+  </tr>
+  <tr>
+    <td><a href="https://www.ququ123.top/claude-session-monitor/csm-detail.html"><img src="https://raw.githubusercontent.com/super-coder-doctor/claude-session-monitor/main/screenshots/csm-session-detail-dark.png" width="100%" alt="Session detail panel (dark theme)"></a></td>
+    <td><a href="https://www.ququ123.top/claude-session-monitor/csm-detail.html"><img src="https://raw.githubusercontent.com/super-coder-doctor/claude-session-monitor/main/screenshots/csm-session-detail-light.png" width="100%" alt="Session detail panel (light theme)"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Analytics dashboard</b> — dark</td>
+    <td align="center"><b>Analytics dashboard</b> — light</td>
+  </tr>
+  <tr>
+    <td><a href="https://www.ququ123.top/claude-session-monitor/csm-dashboard.html"><img src="https://raw.githubusercontent.com/super-coder-doctor/claude-session-monitor/main/screenshots/csm-dashboard-dark.png" width="100%" alt="Analytics dashboard (dark theme)"></a></td>
+    <td><a href="https://www.ququ123.top/claude-session-monitor/csm-dashboard.html"><img src="https://raw.githubusercontent.com/super-coder-doctor/claude-session-monitor/main/screenshots/csm-dashboard-light.png" width="100%" alt="Analytics dashboard (light theme)"></a></td>
+  </tr>
+</table>
+
+_Click any screenshot for the full walkthrough at [www.ququ123.top/claude-session-monitor](https://www.ququ123.top/claude-session-monitor/)._
 
 ## Features
 
