@@ -7,10 +7,7 @@ Browse, analyze and continue your [Claude Code](https://docs.claude.com/en/docs/
 
 ### 📖 Documentation, tutorials & live demo → **[www.ququ123.top/claude-session-monitor](https://www.ququ123.top/claude-session-monitor/)**
 
-<!-- After publishing, enable the Marketplace badges:
-[![Version](https://img.shields.io/visual-studio-marketplace/v/PUBLISHER.claude-session-monitor)](https://marketplace.visualstudio.com/items?itemName=PUBLISHER.claude-session-monitor)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/PUBLISHER.claude-session-monitor)](https://marketplace.visualstudio.com/items?itemName=PUBLISHER.claude-session-monitor)
--->
+[![VS Marketplace](https://img.shields.io/badge/VS%20Marketplace-Install-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=super-coder-doctor.claude-session-monitor)
 
 > This repository hosts the **public documentation, release notes and changelog** for the
 > Claude Session Monitor VS Code extension. The extension itself is distributed through the
@@ -48,13 +45,25 @@ quickstart, the sessions sidebar, session detail, the analytics dashboard, sessi
   </tr>
 </table>
 
+<table>
+  <tr>
+    <td align="center"><b>Memory view</b> — global &amp; per-project memory</td>
+    <td align="center"><b>Token breakdown</b> — input / output / cache</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://www.ququ123.top/claude-session-monitor/csm-sidebar.html"><img src="https://raw.githubusercontent.com/super-coder-doctor/claude-session-monitor/main/screenshots/csm-memory-view.png" height="240" alt="Memory view — global and per-project CLAUDE.md and memory files"></a></td>
+    <td align="center"><a href="https://www.ququ123.top/claude-session-monitor/csm-detail.html"><img src="https://raw.githubusercontent.com/super-coder-doctor/claude-session-monitor/main/screenshots/csm-token-breakdown.png" height="240" alt="Token breakdown — input, output and cache tokens"></a></td>
+  </tr>
+</table>
+
 _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-session-monitor](https://www.ququ123.top/claude-session-monitor/)._
 
 ## Features
 
 - **Sessions sidebar** — a dedicated activity-bar view listing your sessions, grouped by repository and git branch (or a flat, time-sorted list). Live counts, star/favorite, and a favorites group.
-- **Scope toggle** — show sessions from **all repositories** or **only the current workspace repository**.
-- **Session detail** — open any session in a rich, themed panel: full transcript, tool calls, sub-agents, token/context and cost breakdown.
+- **Scope toggle** — show sessions (and favorites) from **all repositories** or **only the current workspace repository**.
+- **Memory view** — a dedicated view listing your Claude Code memory files: **global** (`~/.claude/CLAUDE.md`, `~/.claude/memory/`) and the **current project** (`CLAUDE.md`, `~/.claude/projects/<repo>/memory/`), with CLAUDE.md and memory entries under distinct icons. Click any file to open it in the editor.
+- **Session detail** — open any session in a rich, themed panel: full transcript, tool calls, sub-agents, token/context and cost breakdown (hover a token stat for the input / output / cache split).
 - **Analytics dashboard** — cost, token trends, tool distribution, activity heatmap and cross-session aggregation.
 - **Quick Open** — fuzzy-search any session by title / repo / branch and jump straight to its detail (`Ctrl+Alt+S` / `Cmd+Alt+S`).
 - **Session actions** — per-session hover actions: **Resume** (reopen via the integrated/external terminal or the Claude Code extension), **Star**, **Rename**, and a recoverable soft **Delete**.
@@ -75,7 +84,7 @@ Search for **“Claude Session Monitor”** in the VS Code Marketplace (Extensio
 Install), or install from the command line once published:
 
 ```bash
-code --install-extension <publisher>.claude-session-monitor
+code --install-extension super-coder-doctor.claude-session-monitor
 ```
 
 Cursor / VSCodium / Windsurf users can install the same extension from [Open VSX](https://open-vsx.org).
