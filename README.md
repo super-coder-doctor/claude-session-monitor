@@ -64,6 +64,7 @@ _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-sessio
 - **Scope toggle** — show sessions (and favorites) from **all repositories** or **only the current workspace repository**.
 - **Memory view** — a dedicated view listing your Claude Code memory files: **global** (`~/.claude/CLAUDE.md`, `~/.claude/memory/`) and the **current project** (`CLAUDE.md`, `~/.claude/projects/<repo>/memory/`), with CLAUDE.md and memory entries under distinct icons. Click any file to open it in the editor.
 - **Session detail** — open any session in a rich, themed panel: full transcript, tool calls, sub-agents, token/context and cost breakdown (hover a token stat for the input / output / cache split).
+- **Code changes, per response** — every assistant response that touched code carries a **`N files +X −Y`** badge. Click it to open the changes in VS Code's **native multi-file diff editor**. Edits are aggregated per file, so a file changed five times in one response shows as one net diff. The turn outline marks which turns touched code, and file paths are shown relative to the project.
 - **Analytics dashboard** — cost, token trends, tool distribution, activity heatmap and cross-session aggregation.
 - **Quick Open** — fuzzy-search any session by title / repo / branch and jump straight to its detail (`Ctrl+Alt+S` / `Cmd+Alt+S`).
 - **Session actions** — per-session hover actions: **Resume** (reopen via the integrated/external terminal or the Claude Code extension), **Star**, **Rename**, and a recoverable soft **Delete**.

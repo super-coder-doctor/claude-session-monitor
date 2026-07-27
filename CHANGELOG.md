@@ -3,6 +3,27 @@
 All notable changes to the Claude Session Monitor extension are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-07-27
+
+### Added
+- **See the code Claude changed, per response** — every assistant response header now carries a **`N files +X −Y`** badge when that response touched code. Click it to review the changes:
+  - In VS Code, the changes open in the **native multi-file diff editor**, so you get the editor you already know — side-by-side or inline, navigation between files, your own diff settings.
+  - On the web, a **changes viewer** opens in the right panel: a file tree (switchable to a flat list, with a filter box) beside a full diff with line numbers, hunk headers, syntax highlighting and word-level highlighting of what actually changed inside a line.
+  - Changes are aggregated **per file**: a file edited five times in one response is shown as a single net diff, not five fragments.
+- **Change markers in the turn outline** — the left-hand turn list marks every turn that touched code with the same `N files +X −Y` badge, so you can spot where the work happened without scrolling the timeline.
+
+### Changed
+- **File paths are shown relative to the project** — `web/src/lib/types.ts` instead of `/home/you/work/project/web/src/lib/types.ts`. Paths outside the session's project fall back to `~/…`. The full path is still available on hover, and now also reaches the native diff editor.
+- **Tidier turn outline** — the per-turn line now shows tokens · cost · changes on a single row (the timestamp and duration moved out; both remain in the session header and response headers).
+- **Steadier "in progress" dot** — the sidebar green dot now stays lit while a session's transcript has been written within the last 5 minutes, instead of flickering off during a pause.
+
+### Fixed
+- **Sub-agent usage is no longer missing from session totals** — tokens and cost from sub-agent transcripts (`subagents/agent-*.jsonl`) are now included, each priced with its own model. Across a real 117-session library this recovered **~7.5%** of total tokens that were previously invisible; individual sessions were off by up to 50%.
+- **Claude Sonnet 5 introductory pricing** — usage before 2026-09-01 is now billed at the introductory $2 / $10 per MTok instead of the standard $3 / $15, so cost estimates match your invoice. (Opus 5 was already priced correctly.)
+- **Opening a diff no longer moves your place in the transcript** — showing the native diff editor briefly re-lays out the panel, which used to shift the reading position by hundreds of pixels.
+- **No more blank gaps or overlapping cards on first open** — row measurements are no longer discarded when the scrollbar changes the panel width.
+- **Turn navigation highlights the turn you clicked** — including the last turn, which previously stayed stuck on an earlier one when the remaining transcript was shorter than the panel.
+
 ## [1.2.0] - 2026-07-21
 
 ### Added
