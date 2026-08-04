@@ -18,6 +18,12 @@ Monitor scans them and gives you a fast, native way to explore what you've done 
 **repositories → branches → sessions**, with per-session token / cost / duration detail and a
 cross-session analytics dashboard.
 
+**New in 2.0 — the panel is no longer read-only.** Continue any session where you are reading it:
+send a message, approve tools inline, switch permission mode or model, and watch the reply stream
+into the same transcript. Powered by the
+[Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) bundled with the extension —
+no terminal to switch to, no second copy of the conversation.
+
 ## 📖 Documentation & Tutorials
 
 Full, bilingual (English / 简体中文) step-by-step guides live at
@@ -59,6 +65,20 @@ quickstart, the sessions sidebar, session detail, the analytics dashboard, sessi
 _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-session-monitor](https://www.ququ123.top/claude-session-monitor/)._
 
 ## Features
+
+### Continue a session in the panel
+
+- **Chat inline** — a composer at the bottom of the detail panel continues the session in place: your message goes in, the answer streams back token by token into the same transcript, with its tool calls and sub-agent cards.
+- **Tool approvals** — when a tool needs your OK, an approval card appears with the tool and its input: **Allow**, **Always allow**, or **Reject**. Clarifying questions arrive as an inline questionnaire.
+- **Permission modes** — **Manual confirm**, **Auto-edit**, **Plan**, **Smart** (Claude classifies each call; safe ones pass, risky ones ask), **Allow all**, **Deny all**. Switching applies to the running session.
+- **Slash commands & `@` file references** — fuzzy-matched completion for your skills / plugins / built-in commands (with their source, and same-name commands resolved the way Claude Code resolves them), and for paths in the session's repository.
+- **Images** — paste, drag-drop or attach JPEG / PNG / GIF / WebP.
+- **Model & reasoning effort** — switch model mid-conversation and pick one of five effort levels; both are remembered per session.
+- **Queue while it works** — send **Queue** (after this turn) or **Add context** (without interrupting), or **Interrupt** the turn outright.
+- **Rewind files to a point in the conversation** — preview exactly what would change, then confirm.
+- **Context usage & plan quota** — a context pie with the SDK's exact per-category breakdown, plus 5-hour / 7-day rate-limit utilization for claude.ai subscriptions.
+
+### Browse, analyze, navigate
 
 - **Sessions sidebar** — a dedicated activity-bar view listing your sessions, grouped by repository and git branch (or a flat, time-sorted list). Live counts, star/favorite, and a favorites group.
 - **Scope toggle** — show sessions (and favorites) from **all repositories** or **only the current workspace repository**.

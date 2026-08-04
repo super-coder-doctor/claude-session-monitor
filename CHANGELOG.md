@@ -3,6 +3,40 @@
 All notable changes to the Claude Session Monitor extension are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-08-04
+
+The panel stops being read-only. Until now Claude Session Monitor could show you what happened in a session; from this release you can **continue the session right where you are reading it** — send a message, approve tools, switch model or permission mode, and watch the answer stream into the same transcript. This is powered by the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview), which ships inside the extension; nothing extra to install, and no second copy of the conversation in a terminal.
+
+### Added
+
+- **Chat with Claude from the session panel** — a composer at the bottom of the detail panel continues the session in place, streaming the reply token by token into the transcript you already browse, alongside the tool calls and sub-agent cards it produces.
+  - **Tool approvals inline** — when a tool needs your OK, an approval card appears under the transcript showing the tool and its input: **Allow**, **Always allow** (persists the rule for the rest of the session), or **Reject**. Clarifying questions from Claude arrive the same way, as an inline questionnaire.
+  - **Permission modes** — choose how much you want to be asked: **Manual confirm**, **Auto-edit** (file edits pass, everything else still asks), **Plan** (explore and propose without touching files), **Smart** (Claude classifies each call — safe ones pass, risky ones stop and ask), plus **Allow all** and **Deny all**. Switching applies to the running session, not only to the next one.
+  - **Interrupt** a turn while it runs, from a stop button beside the composer.
+- **Slash commands with completion** — `/` opens your command list (skills, plugins, built-ins), fuzzy-matched and ranked by relevance, `Tab` or `Enter` to accept. Each entry shows where it comes from (`project` / `user` / plugin), and commands sharing a name are deduplicated by the precedence Claude Code actually applies — so the one you pick is the one that runs.
+- **`@` file references** — `@` completes paths from the session's repository with the same fuzzy matching, mid-sentence included.
+- **Images** — paste from the clipboard, drag files onto the composer, or attach with **+**. JPEG / PNG / GIF / WebP.
+- **Model and reasoning effort** — switch the model mid-conversation, and pick a reasoning effort across five levels. Both are remembered per session, and a new conversation inherits whatever you used last.
+- **Queue input while Claude is working** — the send button offers **Queue** (handled after the current turn) and **Add context** (reaches Claude without interrupting the turn).
+- **Rewind files to a point in the conversation** — every message of yours offers *Rewind files to here*, in two phases: a preview of exactly what would change, and the restore only after you confirm it.
+- **Context usage** — a pie in the composer toolbar, with the full per-category breakdown behind it, read from the SDK instead of estimated from the transcript.
+- **Plan quota** — 5-hour and 7-day rate-limit utilization for claude.ai subscriptions, shown beside the context pie.
+
+### Changed
+
+- **Refresh moved to the floating buttons** at the bottom-right of the transcript, next to *back to top* / *scroll to bottom* — refreshing lands you at the newest content, so it belongs with the position controls rather than in the toolbar.
+- **One send button, two meanings** — while a turn is running, the send button keeps its place and appearance and opens the queue / add-context choice; the only thing that appears is the spinning stop button beside it, which goes away when the turn ends.
+- **Graceful fallback** — if the SDK can't start, the panel falls back to the Claude Code CLI and keeps working; the features above are simply not offered, instead of the panel failing.
+
+### Fixed
+
+- **The 7-day quota no longer disappears in narrow panels** — it used to be hidden below a width threshold, which read as missing data; both windows now stack vertically instead.
+- **The "in progress" dot only tracks real transcript growth** — it no longer lights up because a background process touched the file, and no longer flickers on unrelated writes.
+- **Context breakdown waits for the exact data** — when the SDK is available the popover no longer falls back to the estimated breakdown for a moment before showing the real one.
+- **Context size skips sub-agent records**, which are not part of the main conversation's resident context.
+- **The Continue dialog matches your workspace** — it only offers the official Claude Code extension when the session's directory is actually open, and the integrated terminal now changes into the session's directory explicitly.
+- **No duplicate "Default" entry** in the model picker.
+
 ## [1.3.0] - 2026-07-27
 
 ### Added
