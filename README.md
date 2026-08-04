@@ -70,7 +70,7 @@ _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-sessio
 
 - **Chat inline** — a composer at the bottom of the detail panel continues the session in place: your message goes in, the answer streams back token by token into the same transcript, with its tool calls and sub-agent cards.
 - **Tool approvals** — when a tool needs your OK, an approval card appears with the tool and its input: **Allow**, **Always allow**, or **Reject**. Clarifying questions arrive as an inline questionnaire.
-- **Permission modes** — **Manual confirm**, **Auto-edit**, **Plan**, **Smart** (Claude classifies each call; safe ones pass, risky ones ask), **Allow all**, **Deny all**. Switching applies to the running session.
+- **Permission modes** — **Manual**, **Edit automatically**, **Plan mode**, **Auto** (Claude classifies each call; safe ones pass, risky ones ask), **Allow everything**, **Deny everything**. Switching applies to the running session.
 - **Slash commands & `@` file references** — fuzzy-matched completion for your skills / plugins / built-in commands (with their source, and same-name commands resolved the way Claude Code resolves them), and for paths in the session's repository.
 - **Images** — paste, drag-drop or attach JPEG / PNG / GIF / WebP.
 - **Model & reasoning effort** — switch model mid-conversation and pick one of five effort levels; both are remembered per session.
