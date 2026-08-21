@@ -18,7 +18,13 @@ Monitor scans them and gives you a fast, native way to explore what you've done 
 **repositories → branches → sessions**, with per-session token / cost / duration detail and a
 cross-session analytics dashboard.
 
-**New in 2.0 — the panel is no longer read-only.** Continue any session where you are reading it:
+**New in 3.0 — interactive everywhere.** The composer is no longer VS Code-only: the web UI now has
+the same slash-command completion, `@` file references and permission-mode switching, and on a phone
+it becomes a bottom sheet that stays above the software keyboard. You can **start** a session from
+the sidebar instead of only resuming one, get **notified** when a turn needs your approval or
+finishes while you're elsewhere, and jump from a diff row straight to the **real file on disk**.
+
+**Since 2.0 — the panel is no longer read-only.** Continue any session where you are reading it:
 send a message, approve tools inline, switch permission mode or model, and watch the reply stream
 into the same transcript. Powered by the
 [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) bundled with the extension —
@@ -74,7 +80,10 @@ _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-sessio
 - **Slash commands & `@` file references** — fuzzy-matched completion for your skills / plugins / built-in commands (with their source, and same-name commands resolved the way Claude Code resolves them), and for paths in the session's repository.
 - **Images** — paste, drag-drop or attach JPEG / PNG / GIF / WebP.
 - **Model & reasoning effort** — switch model mid-conversation and pick one of five effort levels; both are remembered per session.
-- **Queue while it works** — send **Queue** (after this turn) or **Add context** (without interrupting), or **Interrupt** the turn outright.
+- **Queue while it works** — send **Queue** (after this turn) or **Add context** (without interrupting), or **Interrupt** the turn outright. Queued messages stay listed above the composer with their delivery mode, so they don't disappear into a black box.
+- **Start a new session** — the **+** in the sidebar opens a fresh conversation in the panel without going back to a terminal; name it right away from the empty state.
+- **Notifications** — get told when a tool is waiting for approval, or when a turn finishes while you're elsewhere. Suppressed while the panel is focused, and configurable (all / approvals only / off).
+- **Same composer on the web, and on your phone** — the web UI has the same slash commands, `@` references and permission modes; below 1024px the composer becomes a bottom sheet that avoids the software keyboard. Sessions whose working directory isn't on this machine are marked read-only on entry.
 - **Rewind files to a point in the conversation** — preview exactly what would change, then confirm.
 - **Context usage & plan quota** — a context pie with the SDK's exact per-category breakdown, plus 5-hour / 7-day rate-limit utilization for claude.ai subscriptions.
 
@@ -84,7 +93,10 @@ _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-sessio
 - **Scope toggle** — show sessions (and favorites) from **all repositories** or **only the current workspace repository**.
 - **Memory view** — a dedicated view listing your Claude Code memory files: **global** (`~/.claude/CLAUDE.md`, `~/.claude/memory/`) and the **current project** (`CLAUDE.md`, `~/.claude/projects/<repo>/memory/`), with CLAUDE.md and memory entries under distinct icons. Click any file to open it in the editor.
 - **Session detail** — open any session in a rich, themed panel: full transcript, tool calls, sub-agents, token/context and cost breakdown (hover a token stat for the input / output / cache split).
-- **Code changes, per response** — every assistant response that touched code carries a **`N files +X −Y`** badge. Click it to open the changes in VS Code's **native multi-file diff editor**. Edits are aggregated per file, so a file changed five times in one response shows as one net diff. The turn outline marks which turns touched code, and file paths are shown relative to the project.
+- **Code changes, per response** — every assistant response that touched code carries a **`N files +X −Y`** badge. Click it to open the changes in VS Code's **native multi-file diff editor**. Edits are aggregated per file, so a file changed five times in one response shows as one net diff. The turn outline marks which turns touched code, and file paths are shown relative to the project. Each row points at the **real file on disk**, so **Open File** and the breadcrumb take you to the source — while both sides of the diff stay the historical snapshot of that turn.
+- **Find in the transcript** — `Ctrl`/`Cmd`+`F` searches the open session with match navigation and highlighting; **Open raw transcript** opens the underlying `.jsonl` in the editor.
+- **Lands on the newest turn** — opening a session starts at the bottom, since you're usually there to see what just happened. Your own scrolling is never overridden afterwards.
+- **Mermaid diagrams** — copy the source, or open the diagram in Mermaid Live.
 - **Analytics dashboard** — cost, token trends, tool distribution, activity heatmap and cross-session aggregation.
 - **Quick Open** — fuzzy-search any session by title / repo / branch and jump straight to its detail (`Ctrl+Alt+S` / `Cmd+Alt+S`).
 - **Session actions** — per-session hover actions: **Resume** (reopen via the integrated/external terminal or the Claude Code extension), **Star**, **Rename**, and a recoverable soft **Delete**.

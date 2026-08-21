@@ -3,6 +3,29 @@
 All notable changes to the Claude Session Monitor extension are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-08-21
+
+2.0.0 made the VS Code panel interactive. This release makes **everywhere else** interactive too. The web UI is no longer the read-only sibling — it has the same composer as the panel, down to slash-command completion and file references — and on a phone the composer becomes a bottom sheet that stays above the software keyboard. Sessions can now be **started** from the panel rather than only resumed from a terminal, you get notified when a turn needs you, and the multi-file diff finally points back at the real files on disk.
+
+### Added
+
+- **Start a new session from the sidebar** — the **+** button opens a fresh conversation in the panel without going back to a terminal. The empty state lets you name it right away; the name is written into the transcript once the session lands on disk.
+- **Notifications when a turn needs you** — a tool is waiting for approval, or a turn finished while you were elsewhere. Configurable via `csm.notifications` (all / approvals only / off), and suppressed while the panel is focused so it never talks over you.
+- **The web composer matches the panel** — slash-command completion, `@` file references and permission-mode switching are no longer VS Code-only.
+- **Mobile support** — below 1024px the composer becomes a bottom sheet that avoids the software keyboard (its height is measured and fed into the layout), Enter always inserts a newline and sending goes through the button. The detail page uses `100dvh` with `viewport-fit=cover`, so iOS address-bar collapse no longer pushes the input out of the viewport.
+- **Read-only when the working directory isn't on this machine** — a session whose `cwd` doesn't exist locally is marked read-only on entry, instead of letting you type a paragraph and discover it on send.
+- **Find in the transcript** (`Ctrl`/`Cmd`+`F`) with match navigation and highlighting, plus **Open raw transcript** to open the session's `.jsonl` in the editor.
+- **Mermaid diagrams get two actions** — copy the source, or open it in Mermaid Live.
+- **Queued messages leave a receipt** — messages sent with **Queue** or **Add context** while a turn runs now appear above the composer with their delivery mode, so they don't vanish into a black box. They can't be edited or withdrawn (the SDK has no way to un-queue), and the receipt says so.
+- **Multi-file diff rows point at the real file** — each row in the native diff editor now carries the actual `file://` URI, so **Open File**, the breadcrumb and path label all resolve to the source on disk. Both sides of the diff remain the historical snapshot of that turn, so what you're comparing is still "what this response changed", not "history vs. now". Files created in a turn are marked as additions rather than diffed against an empty file.
+- **Opening a session lands on the newest turn** — the transcript starts at the bottom instead of the beginning, since a session is usually opened to see what just happened. Your own scrolling is never overridden afterwards.
+- **Live plan quota** — 5-hour and 7-day rate-limit utilization now updates from the SDK's push events as soon as the source changes, instead of waiting for the next turn to end.
+
+### Fixed
+
+- **The last part of an answer no longer requires a refresh** — when a response ended with tool calls followed by a final passage, that passage could stay missing until you refreshed. The transcript is now re-read until the file stops growing, rather than guessing at a delay.
+- **Context statistics refresh when a turn ends**, instead of waiting for a manual refresh.
+
 ## [2.0.0] - 2026-08-04
 
 The panel stops being read-only. Until now Claude Session Monitor could show you what happened in a session; from this release you can **continue the session right where you are reading it** — send a message, approve tools, switch model or permission mode, and watch the answer stream into the same transcript. This is powered by the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview), which ships inside the extension; nothing extra to install, and no second copy of the conversation in a terminal.
