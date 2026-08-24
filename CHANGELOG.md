@@ -3,6 +3,26 @@
 All notable changes to the Claude Session Monitor extension are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.1.0] - 2026-08-24
+
+3.0.0 brought the composer to the web. This release finishes the job: you can now **start** a session from the browser too, not just from the VS Code sidebar — and a brand-new session's composer is finally a complete one, with slash-command completion and `@` file references working before you send the first message rather than after. Every response also gets a copy button, and the phone layout got another pass.
+
+### Added
+
+- **Start a new session from the web UI** — the **+** button was VS Code-only; the browser header now has it as well. VS Code picks the directory from your workspace folders, which a browser has no equivalent of, so the web version offers the repositories already present in your session history — all of them real directories on the machine running the service.
+- **Copy any response** — every response card carries a copy button in its top-right corner, matching the one your own messages already had. It copies the answer text only; thinking blocks and tool calls are left out, since the reason to copy a response is to paste the answer somewhere else.
+
+### Changed
+
+- **The Claude Agent SDK is now the only driver.** The CLI fallback introduced in 2.0.0 is gone. That fallback was silent: when the SDK failed to start, the panel quietly dropped to the Claude Code CLI and model switching, reasoning effort, queued delivery, context usage, plan quota, file rewind and slash-command completion all disappeared with nothing to explain why. The Node runtime and the sidecar are now resolved at startup and a failure is reported immediately instead of degrading behind your back. Nothing changes for extension users — the extension supplies VS Code's own Node runtime.
+- **The SDK sidecar ships inside the binary** and is extracted to a cache directory keyed by content hash, so the service no longer depends on a sidecar file sitting next to it.
+
+### Fixed
+
+- **A brand-new session's composer is no longer half-dead** — slash-command completion, `@` file references and the model list returned nothing until the first message had been sent. Those endpoints only recognised sessions already written to disk, while a session created with **+** exists only in memory until you send something. In Claude Code `/` works from the very first keystroke; now it does here too.
+- **Mobile: the dashboard fits a phone screen** — stat cards no longer wrap their labels one character per line, and charts are no longer clipped at the right edge; below 1024px the grids drop to fewer columns.
+- **Mobile: more room for the content** — the whole UI scales to 0.85, the header yields its width to the session title and collapses as you scroll, and padding and type sizes are tightened.
+
 ## [3.0.0] - 2026-08-21
 
 2.0.0 made the VS Code panel interactive. This release makes **everywhere else** interactive too. The web UI is no longer the read-only sibling — it has the same composer as the panel, down to slash-command completion and file references — and on a phone the composer becomes a bottom sheet that stays above the software keyboard. Sessions can now be **started** from the panel rather than only resumed from a terminal, you get notified when a turn needs you, and the multi-file diff finally points back at the real files on disk.

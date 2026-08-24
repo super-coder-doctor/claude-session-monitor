@@ -18,7 +18,15 @@ Monitor scans them and gives you a fast, native way to explore what you've done 
 **repositories → branches → sessions**, with per-session token / cost / duration detail and a
 cross-session analytics dashboard.
 
-**New in 3.0 — interactive everywhere.** The composer is no longer VS Code-only: the web UI now has
+**New in 3.1 — start a session from anywhere, copy any answer.** The **+** button is no longer
+VS Code-only: the web UI can start a fresh session too, picking from the repositories already in
+your session history. A brand-new session's composer is now complete from the first keystroke —
+slash-command completion and `@` file references no longer wait for you to send a message first.
+Every response carries a copy button in its top-right corner. The Claude Agent SDK is now the only
+driver: the silent CLI fallback is gone, so a startup problem is reported instead of quietly
+costing you half the features.
+
+**In 3.0 — interactive everywhere.** The composer is no longer VS Code-only: the web UI now has
 the same slash-command completion, `@` file references and permission-mode switching, and on a phone
 it becomes a bottom sheet that stays above the software keyboard. You can **start** a session from
 the sidebar instead of only resuming one, get **notified** when a turn needs your approval or
@@ -81,7 +89,8 @@ _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-sessio
 - **Images** — paste, drag-drop or attach JPEG / PNG / GIF / WebP.
 - **Model & reasoning effort** — switch model mid-conversation and pick one of five effort levels; both are remembered per session.
 - **Queue while it works** — send **Queue** (after this turn) or **Add context** (without interrupting), or **Interrupt** the turn outright. Queued messages stay listed above the composer with their delivery mode, so they don't disappear into a black box.
-- **Start a new session** — the **+** in the sidebar opens a fresh conversation in the panel without going back to a terminal; name it right away from the empty state.
+- **Start a new session** — the **+** in the sidebar opens a fresh conversation in the panel without going back to a terminal; name it right away from the empty state. The web UI has the same button, offering the repositories already present in your session history (a browser has no workspace folders to pick from).
+- **Copy any response** — every response card has a copy button in its top-right corner, next to the one your own messages already had. It copies the answer text only, leaving out thinking blocks and tool calls.
 - **Notifications** — get told when a tool is waiting for approval, or when a turn finishes while you're elsewhere. Suppressed while the panel is focused, and configurable (all / approvals only / off).
 - **Same composer on the web, and on your phone** — the web UI has the same slash commands, `@` references and permission modes; below 1024px the composer becomes a bottom sheet that avoids the software keyboard. Sessions whose working directory isn't on this machine are marked read-only on entry.
 - **Rewind files to a point in the conversation** — preview exactly what would change, then confirm.
