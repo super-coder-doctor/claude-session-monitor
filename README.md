@@ -18,7 +18,16 @@ Monitor scans them and gives you a fast, native way to explore what you've done 
 **repositories → branches → sessions**, with per-session token / cost / duration detail and a
 cross-session analytics dashboard.
 
-**New in 3.1 — start a session from anywhere, copy any answer.** The **+** button is no longer
+**New in 3.2 — one backend, every surface in step.** The VS Code panel, the web UI and your
+phone now share a single backend: a message sent from one appears on the others straight away, an
+answered approval closes everywhere, and lists refresh on their own. When a session's context is
+nearly full, **Continue in new session** has Claude write a handoff from the full context and starts
+a fresh session with it. Search now finds sessions by the commands they ran and the text of their
+messages, the web UI has a memory page for `CLAUDE.md` and auto memory, and the sidebar sorts by
+tokens, duration or cost. Token and cost totals in the list and dashboard are corrected — they were
+counted several times over, so expect lower numbers.
+
+**In 3.1 — start a session from anywhere, copy any answer.** The **+** button is no longer
 VS Code-only: the web UI can start a fresh session too, picking from the repositories already in
 your session history. A brand-new session's composer is now complete from the first keystroke —
 slash-command completion and `@` file references no longer wait for you to send a message first.
@@ -87,27 +96,31 @@ _Click any screenshot for the full walkthrough at [www.ququ123.top/claude-sessio
 - **Permission modes** — **Manual**, **Edit automatically**, **Plan mode**, **Auto** (Claude classifies each call; safe ones pass, risky ones ask), **Allow everything**, **Deny everything**. Switching applies to the running session.
 - **Slash commands & `@` file references** — fuzzy-matched completion for your skills / plugins / built-in commands (with their source, and same-name commands resolved the way Claude Code resolves them), and for paths in the session's repository.
 - **Images** — paste, drag-drop or attach JPEG / PNG / GIF / WebP.
-- **Model & reasoning effort** — switch model mid-conversation and pick one of five effort levels; both are remembered per session.
+- **Model & reasoning effort** — switch model mid-conversation and pick one of five effort levels, even while a turn is running; both are remembered per session, and an effort level can be saved as your default. The output style can be switched from the same settings.
 - **Queue while it works** — send **Queue** (after this turn) or **Add context** (without interrupting), or **Interrupt** the turn outright. Queued messages stay listed above the composer with their delivery mode, so they don't disappear into a black box.
 - **Start a new session** — the **+** in the sidebar opens a fresh conversation in the panel without going back to a terminal; name it right away from the empty state. The web UI has the same button, offering the repositories already present in your session history (a browser has no workspace folders to pick from).
 - **Copy any response** — every response card has a copy button in its top-right corner, next to the one your own messages already had. It copies the answer text only, leaving out thinking blocks and tool calls.
 - **Notifications** — get told when a tool is waiting for approval, or when a turn finishes while you're elsewhere. Suppressed while the panel is focused, and configurable (all / approvals only / off).
 - **Same composer on the web, and on your phone** — the web UI has the same slash commands, `@` references and permission modes; below 1024px the composer becomes a bottom sheet that avoids the software keyboard. Sessions whose working directory isn't on this machine are marked read-only on entry.
+- **Continue in a new session** — when the context is nearly full, Claude writes a handoff document from the session's full context; review and edit it, and it becomes the first message of a new session with the same working directory, permission mode and model.
+- **Stop background tasks** — background sub-agents and workflows each get a stop button, and interrupting the current turn leaves them running.
+- **Every surface in step** — the panel, the web UI and your phone share one backend: a message sent from one appears on the others immediately, an answered approval closes everywhere, and a notification appears only where it is meant to.
 - **Rewind files to a point in the conversation** — preview exactly what would change, then confirm.
 - **Context usage & plan quota** — a context pie with the SDK's exact per-category breakdown, plus 5-hour / 7-day rate-limit utilization for claude.ai subscriptions.
 
 ### Browse, analyze, navigate
 
-- **Sessions sidebar** — a dedicated activity-bar view listing your sessions, grouped by repository and git branch (or a flat, time-sorted list). Live counts, star/favorite, and a favorites group.
+- **Sessions sidebar** — a dedicated activity-bar view listing your sessions, grouped by repository and git branch, or as a flat list sorted by time, tokens, duration or cost. Live counts, star/favorite, and a favorites group.
 - **Scope toggle** — show sessions (and favorites) from **all repositories** or **only the current workspace repository**.
-- **Memory view** — a dedicated view listing your Claude Code memory files: **global** (`~/.claude/CLAUDE.md`, `~/.claude/memory/`) and the **current project** (`CLAUDE.md`, `~/.claude/projects/<repo>/memory/`), with CLAUDE.md and memory entries under distinct icons. Click any file to open it in the editor.
-- **Session detail** — open any session in a rich, themed panel: full transcript, tool calls, sub-agents, token/context and cost breakdown (hover a token stat for the input / output / cache split).
+- **Memory view** — a dedicated view listing your Claude Code memory files: **global** (`~/.claude/CLAUDE.md`, `~/.claude/memory/`) and the **current project** (`CLAUDE.md`, `~/.claude/projects/<repo>/memory/`), with CLAUDE.md and memory entries under distinct icons. Click any file to open it in the editor. The web UI and phone have a memory page where the same files can be viewed and edited.
+- **Session detail** — open any session in a rich, themed panel: full transcript, tool calls, sub-agents, token/context and cost breakdown (hover a token stat for the input / output / cache split). Each response shows when it was produced, and thinking can be hidden from the tool filter.
 - **Code changes, per response** — every assistant response that touched code carries a **`N files +X −Y`** badge. Click it to open the changes in VS Code's **native multi-file diff editor**. Edits are aggregated per file, so a file changed five times in one response shows as one net diff. The turn outline marks which turns touched code, and file paths are shown relative to the project. Each row points at the **real file on disk**, so **Open File** and the breadcrumb take you to the source — while both sides of the diff stay the historical snapshot of that turn.
-- **Find in the transcript** — `Ctrl`/`Cmd`+`F` searches the open session with match navigation and highlighting; **Open raw transcript** opens the underlying `.jsonl` in the editor.
+- **Clickable file paths** — paths inside the current workspace, in tool cards, Read / Write / Edit headers and diffs, open in the editor at the relevant line.
+- **Find in the transcript** — `Ctrl`/`Cmd`+`F` searches the open session with match navigation and highlighting; **View raw jsonl** in the **More** menu opens the underlying `.jsonl` in the editor.
 - **Lands on the newest turn** — opening a session starts at the bottom, since you're usually there to see what just happened. Your own scrolling is never overridden afterwards.
 - **Mermaid diagrams** — copy the source, or open the diagram in Mermaid Live.
 - **Analytics dashboard** — cost, token trends, tool distribution, activity heatmap and cross-session aggregation.
-- **Quick Open** — fuzzy-search any session by title / repo / branch and jump straight to its detail (`Ctrl+Alt+S` / `Cmd+Alt+S`).
+- **Quick Open** — fuzzy-search any session by title / repo / branch, or search inside sessions by the commands they ran and the text of their messages, and jump straight to its detail (`Ctrl+Alt+S` / `Cmd+Alt+S`).
 - **Session actions** — per-session hover actions: **Resume** (reopen via the integrated/external terminal or the Claude Code extension), **Star**, **Rename**, and a recoverable soft **Delete**.
 - **Auto-refresh** — the list updates automatically as sessions change on disk.
 - **Status bar** — shows the current session count; click to open the dashboard.
@@ -137,7 +150,7 @@ Cursor / VSCodium / Windsurf users can install the same extension from [Open VSX
 | --- | --- | --- |
 | `csm.scanDirectory` | `""` | Directory to scan for sessions. Empty uses `~/.claude/projects`. Changing it requires a window reload. |
 | `csm.autoRefresh` | `true` | Automatically refresh the list when session files change on disk. |
-| `csm.port` | `52847` | Fixed loopback port for the shared local backend. All VS Code windows share one backend on this port; change it only if the port conflicts with another app. |
+| `csm.port` | `8888` | Port this extension uses when it has to start the shared backend itself. A backend that is already running (for example one started by the web version) is found through its discovery file regardless of this setting. |
 
 ## Commands & Keybindings
 

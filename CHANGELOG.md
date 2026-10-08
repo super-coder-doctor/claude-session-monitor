@@ -3,6 +3,48 @@
 All notable changes to the Claude Session Monitor extension are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.2.0] - 2026-10-08
+
+3.1.0 put the same composer on every surface. This release makes the surfaces agree with each other: the VS Code panel, the web UI and your phone now share **one backend**, so a message sent from one shows up on the others straight away, an answered approval closes everywhere, and lists refresh themselves. A session that is running out of context can be **continued in a new one** from a handoff the old session writes itself, the web UI gets its own **memory page**, and search now looks **inside** sessions, not just at their titles. One thing to expect after upgrading: **token and cost totals in the list and dashboard will be lower** — they were inflated, see Fixed.
+
+### Added
+
+- **Continue in a new session** — when the context is nearly full, have Claude write a handoff document from the session's full context, review and edit it, and send it as the first message of a new session that keeps the working directory, permission mode and model. The new title is numbered `【v1】`, `【v2】`… so a chain of continuations stays easy to follow.
+- **Search inside sessions** — the command palette (and **Quick Open** in VS Code) can now find a session by the bash commands it ran or the text of its messages, not only by title, repository or branch. Opening a result jumps to the first match.
+- **Memory page on the web and phone** — view and edit `CLAUDE.md` and auto-memory files, global or per repository, without opening an editor.
+- **Sort the sidebar by tokens, duration or cost**, alongside branch and time, from the Sessions view's `⋯` menu.
+- **Stop background tasks one by one** — background sub-agents and workflows each get a stop button. Interrupting the current turn no longer kills them along with it.
+- **Output style and a default reasoning effort** — the composer's settings switch the output style (written to the project's `.claude/settings.local.json`), and a reasoning effort can be saved as your default (written to your global Claude Code settings after you confirm).
+- **When each response happened** — response cards show the time they were produced (`HH:MM:SS`, full date in the tooltip) in their bottom-right corner — on hover with a mouse, always on a touch screen. Assistant groups show when Claude started replying, and running sub-agents show how long they have been running.
+- **Hide thinking** — the tool filter has a **Thinking** toggle, honoured by find-in-transcript as well.
+- **Clickable file paths in VS Code** — paths inside the current workspace, in tool cards, Read / Write / Edit headers and diffs, open in the editor at the relevant line.
+- **The same session actions everywhere** — continue, raw transcript, export and delete are offered in the panel, the web UI and on a phone; in a browser, continue copies the resume command and the raw transcript downloads. **View raw jsonl** moved from a header icon into the **More** menu, next to Export. On a phone, diff badges and expanded tools open in a bottom panel instead of doing nothing.
+- **Command palette and notifications on the web** — a visible search button opens the command palette, including on a phone, and the web UI has its own notification switch (off / approvals only / all).
+- **Dashboard on touch screens** — the heatmap, donut and line charts respond to touch, and Top 5 entries open the session.
+- **Claude Code's own usage figures** — Claude Code 2.1.239 and later records its own running cost in the transcript; the cost popover shows it next to this extension's estimate rather than replacing it, since the two can differ and the reason isn't always known.
+
+### Changed
+
+- **One shared backend.** The extension now finds a backend that is already running — for example one started for the web UI — and connects to it, starting its own only when there is none; it no longer shuts down when idle. `csm.port` now defaults to `8888` and only matters when the extension has to start the backend itself. If the running backend is too old for the extension, you are offered a restart.
+- **Surfaces stay in step.** With the same session open in several places, permission mode, model and reasoning effort follow the backend, a reconnect replays what was missed, a notification pops up only on the surface it is meant for, and the session list and sidebar refresh on their own when sessions or annotations change. Reasoning effort can now be changed while a turn is running.
+- **The list stays current.** The backend rescans sessions every minute, so a long-running backend no longer shows the list as it was at startup. Sessions without any messages — empty files Claude Code leaves behind — are hidden from the list, tree, search and dashboard, but can still be opened directly.
+- **Idle sessions are reclaimed** after 30 minutes without activity. Closing a session now gives Claude Code 5 seconds to exit cleanly before it is forced.
+- **Faster.** The first web page load fell from 743 kB to 324 kB by loading session detail on demand; streaming re-renders only what changed; the detail cache is bounded by size and no longer cleared wholesale; searching is debounced.
+
+### Fixed
+
+- **Token and cost totals in the list and dashboard were 2.5–4.7× too high.** Claude Code writes one API response as several transcript lines, each repeating the same usage; the list and dashboard added them all up, while the detail page already counted each request once. They now agree, the dashboard's per-model breakdown included.
+- **Prices corrected** for Opus 5.5, Fable 5.1, Sonnet 5 and Opus 4 to match official pricing.
+- **Session detail stuck on "Loading…"** — a single client that stopped reading a response, such as a background tab, could block every detail request after it, on every surface.
+- **The web "New session" picker offered no repositories**, and the memory page couldn't find a repository's root `CLAUDE.md`, whenever the session index came from cache.
+- **Backend restarts no longer race.** Taking over from a running backend waits for it to hand over, a discovery file left by a crashed backend is ignored, and installing the extension asks the old backend to exit instead of leaving the extension connected to a stale one.
+- **Detail header and title stay current** — header stats keep up while a turn runs, a rename shows up immediately (and on other surfaces), and a brand-new session no longer floods the console with 404s before its first message.
+- **Composer settings** — changing two settings in quick succession no longer reverts the first.
+- **Approvals cancelled by Claude Code** are closed on every surface instead of lingering.
+- **Mobile** — the turn outline drawer is no longer covered by the composer, rows no longer overlap after switching between narrow and wide layouts, returning to the page fetches the latest sessions, and scrolling no longer drags the activity bar along.
+- **Translations** — 28 missing strings added for 简体中文, 日本語, Español and 한국어.
+- **Security** — the live-update channel only accepts same-origin connections, and the backend's shutdown endpoint always requires its token.
+
 ## [3.1.0] - 2026-08-24
 
 3.0.0 brought the composer to the web. This release finishes the job: you can now **start** a session from the browser too, not just from the VS Code sidebar — and a brand-new session's composer is finally a complete one, with slash-command completion and `@` file references working before you send the first message rather than after. Every response also gets a copy button, and the phone layout got another pass.
